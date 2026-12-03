@@ -1,7 +1,7 @@
 export const profile = {
   name: "Bouhcine Amezouar",
   firstName: "Bouhcine",
-  role: "Full-Stack Developer",
+  role: "Software Engineering Student & Full-Stack Developer",
   email: "amezouarbouhcine@gmail.com",
   phone: "+212 675 853 859",
   phoneHref: "tel:+212675853859",
