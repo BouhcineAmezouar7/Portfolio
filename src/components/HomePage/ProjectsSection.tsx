@@ -14,6 +14,14 @@ const foldProjects: FoldProject[] = featuredProjects.map((project) => ({
   text: project.description,
   image: project.image,
   alt: `${project.title} project interface`,
+  demo:
+    "demo" in project && typeof project.demo === "string"
+      ? project.demo
+      : undefined,
+  github:
+    "github" in project && typeof project.github === "string"
+      ? project.github
+      : undefined,
   meta: [
     ["Category", project.category],
     ["Year", project.year],
@@ -43,7 +51,8 @@ export default function ProjectsSection() {
           </div>
 
           <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted">
-            {String(featuredProjects.length).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+            {String(featuredProjects.length).padStart(2, "0")} /{" "}
+            {String(projects.length).padStart(2, "0")}
           </span>
         </motion.div>
 

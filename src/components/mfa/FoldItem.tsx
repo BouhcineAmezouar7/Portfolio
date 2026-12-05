@@ -2,6 +2,7 @@
 
 import { useCallback, useRef } from "react";
 import Image from "next/image";
+import { FiGithub, FiMonitor } from "react-icons/fi";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,6 +16,8 @@ export type FoldProject = {
   text: string;
   image: string;
   alt: string;
+  demo?: string;
+  github?: string;
   /** label → value rows under the text, e.g. Location, Year */
   meta: [string, string][];
 };
@@ -301,6 +304,32 @@ export default function FoldItem({
             </div>
           ))}
         </dl>
+        {(project.demo || project.github) && (
+          <div className="flex flex-wrap gap-3 pt-2">
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2.5 border border-[var(--fold-rule)] px-4 text-[0.75rem] font-semibold uppercase tracking-[0.08em] transition-colors hover:border-accent hover:bg-accent hover:text-[#090909] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <FiMonitor aria-hidden="true" size={16} />
+                View demo
+              </a>
+            )}
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2.5 border border-[var(--fold-rule)] px-4 text-[0.75rem] font-semibold uppercase tracking-[0.08em] transition-colors hover:border-accent hover:bg-accent hover:text-[#090909] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <FiGithub aria-hidden="true" size={16} />
+                GitHub
+              </a>
+            )}
+          </div>
+        )}
       </figcaption>
     </figure>
   );
