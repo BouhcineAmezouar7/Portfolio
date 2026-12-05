@@ -266,14 +266,28 @@ export default function ProjectsPage() {
                             size={17}
                           />
                         </Link>
-                        {(github || demo) && (
+                        {demo && (
                           <a
-                            href={github ?? demo ?? undefined}
+                            href={demo}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="group/external inline-flex items-center gap-3 border-b border-border pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted transition-colors hover:border-accent hover:text-accent"
                           >
-                            {github ? "GitHub" : "Live demo"}
+                            Live demo
+                            <FiArrowUpRight
+                              className="transition-transform group-hover/external:-translate-y-1 group-hover/external:translate-x-1"
+                              size={17}
+                            />
+                          </a>
+                        )}
+                        {github && (
+                          <a
+                            href={github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/external inline-flex items-center gap-3 border-b border-border pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted transition-colors hover:border-accent hover:text-accent"
+                          >
+                            GitHub
                             <FiArrowUpRight
                               className="transition-transform group-hover/external:-translate-y-1 group-hover/external:translate-x-1"
                               size={17}
